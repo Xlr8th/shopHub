@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopHub - Your Online Store</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">🛍️ ShopHub</h1>
+            <div class="cart-icon" onclick="toggleCart()">
+                🛒 Cart (<span id="cart-count">0</span>)
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Cart Sidebar -->
+        <div id="cart-sidebar" class="cart-sidebar">
+            <div class="cart-header">
+                <h2>Your Cart</h2>
+                <button class="close-cart" onclick="toggleCart()">✕</button>
+            </div>
+            
+            <div id="cart-items" class="cart-items">
+                <!-- Cart items will be rendered here -->
+            </div>
+            
+            <div id="cart-empty" class="cart-empty">
+                <p>Your cart is empty 🛒</p>
+                <p>Start shopping to add items!</p>
+            </div>
+            
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <span>Subtotal:</span>
+                    <span id="cart-subtotal">₦0</span>
+                </div>
+                <div class="summary-row">
+                    <span>Tax (7.5%):</span>
+                    <span id="cart-tax">₦0</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Total:</span>
+                    <span id="cart-total">₦0</span>
+                </div>
+                <button class="checkout-btn">Proceed to Checkout</button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Filter Section -->
+            <section class="filter-section">
+                <h2>Shop by Category</h2>
+                <div class="filter-buttons">
+                    <button onclick="filterByCategory('all', this)" class="filter-btn active">All Products</button>
+                    <button onclick="filterByCategory('electronics', this)" class="filter-btn">📱 Electronics</button>
+                    <button onclick="filterByCategory('clothing', this)" class="filter-btn">👕 Clothing</button>
+                    <button onclick="filterByCategory('books', this)" class="filter-btn">📚 Books</button>
+                    <button onclick="filterByCategory('home', this)" class="filter-btn">🏠 Home</button>
+                </div>
+            </section>
+
+            <!-- Products Grid -->
+            <section class="products-section">
+                <h2>Featured Products</h2>
+                <div id="products-grid" class="products-grid">
+                    <!-- Products will be rendered here -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="cart.js"></script>
+</body>
+</html>
